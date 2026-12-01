@@ -67,7 +67,8 @@ on fs
     mount none /tmp/persist /mnt/vendor/persist bind rec
     install_keyring
 
-on init
+on post-fs
+    wait /dev/block/bootdevice/by-name/misc
     start boot-hal-1-2
 
 on boot
