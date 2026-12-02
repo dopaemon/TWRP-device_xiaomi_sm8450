@@ -31,36 +31,9 @@ on early-fs
 
 on fs
     export LD_LIBRARY_PATH /system/lib64:/vendor/lib64:/vendor/lib64/hw
-    chown system system /sys/bus/i2c/drivers/aw8697_haptic/2-005a/f0_save
-    chown system system /sys/bus/i2c/drivers/aw8697_haptic/2-005a/osc_save
-    chown system system /sys/bus/i2c/drivers/aw8697_haptic/3-005a/osc_save
-    chown system system /sys/bus/i2c/drivers/aw8697_haptic/2-005a/custom_wave
-    chmod 0666  /sys/bus/i2c/drivers/aw8697_haptic/2-005a/custom_wave
-    chown system system /sys/bus/i2c/drivers/aw8697_haptic/2-005a/custom_wave
-    chmod 0666  /sys/bus/i2c/drivers/aw8697_haptic/2-005a/custom_wave
-    chown system system /sys/bus/i2c/drivers/aw8697_haptic/3-005a/custom_wave
-    chmod 0666  /sys/bus/i2c/drivers/aw8697_haptic/3-005a/custom_wave
-    chmod 0666 /sys/class/qcom-haptics/lra_calibration
-    chown system system /sys/bus/i2c/drivers/aw8697_haptic/0-005a/custom_wave
-    chmod 0666  /sys/bus/i2c/drivers/aw8697_haptic/0-005a/custom_wave
-    chmod 0666 /sys/class/qcom-haptics/lra_impedance
-    chown system system /sys/bus/i2c/drivers/awinic_haptic/3-005a/f0_save
-    chown system system /sys/bus/i2c/drivers/awinic_haptic/3-005a/osc_save
-    chown system system /sys/bus/i2c/drivers/awinic_haptic/3-005a/custom_wave
-    chmod 0666  /sys/bus/i2c/drivers/awinic_haptic/3-005a/custom_wave
-    chown system system /sys/bus/i2c/drivers/awinic_haptic/3-005a/f0_value
-    chmod 0666  /sys/bus/i2c/drivers/awinic_haptic/3-005a/f0_value
-    chown system system /sys/bus/i2c/drivers/awinic_haptic/3-005a/nv_flag
-    chmod 0666  /sys/bus/i2c/drivers/awinic_haptic/3-005a/nv_flag
-    chmod 0666  /sys/bus/i2c/drivers/aw8697_haptic/5-005a/custom_wave
-    chmod 0666  /sys/bus/i2c/drivers/awinic_haptic/5-005a/custom_wave
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
     write /proc/sys/kernel/firmware_config/force_sysfs_fallback 1
-    chmod 0660 /dev/qseecom
-    chown system drmrpc /dev/qseecom
-    chmod 0664 /dev/ion
-    chown system system /dev/ion
     mkdir /mnt/vendor 0775 shell system
     mkdir /mnt/vendor/persist 0775 shell system
     mkdir /tmp/persist 0775 shell system
@@ -75,9 +48,6 @@ on boot
     setprop sys.usb.config adb
 
 on property:twrp.modules.loaded=true
-    start fix_touch
-    start touch_report
-    start touchsensor
     # Mount firmware
     mkdir /firmware
     mount vfat /dev/block/bootdevice/by-name/modem${ro.boot.slot_suffix} /firmware ro
@@ -87,7 +57,8 @@ on property:twrp.modules.loaded=true
     wait /sys/class/power_supply/battery
     start vendor.qseecomd
     start health-hal-2-1
-    start vibratorfeature-hal-service
+
+on property:init.svc.fastbootd=running
     umount /firmware
 
 on property:vendor.sys.listeners.registered=true
@@ -112,11 +83,4 @@ service keymaster-4-1 /vendor/bin/hw/android.hardware.keymaster@4.1-service-qti
     user root
     group root
     disabled
-    seclabel u:r:recovery:s0
-
-service fix_touch /vendor/bin/fix_touch.sh
-    oneshot
-    disabled
-    user root
-    group root
     seclabel u:r:recovery:s0

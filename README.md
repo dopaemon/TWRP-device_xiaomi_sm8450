@@ -42,11 +42,11 @@ mka recoveryimage -j$(nproc)
 
 ## Cấu hình module & phần cứng
 - Toàn bộ 261 recovery module Kernel 6.6 nằm tại `prebuilt/kernel-6.6/modules/`.
-- Firmware cảm ứng & haptic tách riêng theo thiết bị trong `prebuilt/<device>/`:
-  - `mayfly`: FocalTech `st_fts_l3s.ftb`
-  - `cupid`: FocalTech `st_fts_l3.ftb`
-  - `zeus`: FocalTech `st_fts_l1.ftb`
-  - `unicorn`: FocalTech `st_fts_l2s.ftb`
-- `BoardConfig.mk` tự động phát hiện `DEVICE_PATH` và cấu hình độ phân giải:
-  - 1080x2400 (`OF_SCREEN_H := 2400`) cho mayfly, cupid.
-  - 1440x3200 (`OF_SCREEN_H := 3200`) cho zeus, unicorn.
+- Firmware cảm ứng STMicroelectronics (`fts_touch_spi.ko`) tách riêng theo thiết bị trong `prebuilt/<device>/vendor/firmware/`:
+  - `mayfly`: `st_fts_l3s.ftb` (+ `st_fts_l3s_thp.ftb`)
+  - `cupid`: `st_fts_l3.ftb` (+ `st_fts_l3_thp.ftb`)
+  - `zeus`: `st_fts_l1.ftb`
+  - `unicorn`: `st_fts_l1.ftb`
+- `BoardConfig.mk` tự động phát hiện `DEVICE_PATH` và cấu hình hiển thị / độ sáng theo từng máy:
+  - Tỷ lệ 20:9 chung `OF_SCREEN_H := 2400` cho cả 4 máy (`OF_STATUS_H := 108` cho `mayfly`/`cupid`, `102` cho `zeus`/`unicorn`).
+  - Độ sáng tối đa `TW_MAX_BRIGHTNESS`: `4095` (`mayfly`/`cupid`), `8191` (`zeus`), `2047` (`unicorn`).

@@ -37,12 +37,3 @@ PRODUCT_MANUFACTURER := Xiaomi
 
 # Kernel modules
 TW_LOAD_VENDOR_MODULES := "$(strip $(shell cat $(DEVICE_PATH)/prebuilt/kernel-6.6/modules/modules.load | sed 's/$$/.ko/'))"
-
-# Haptic
-TW_SUPPORT_INPUT_AIDL_HAPTICS := true
-TW_SUPPORT_INPUT_AIDL_HAPTICS_FQNAME := "IVibrator/vibratorfeature"
-
-# Theme
-TW_STATUS_ICONS_ALIGN := center
-TW_Y_OFFSET := 106
-TW_H_OFFSET := -106

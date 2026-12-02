@@ -48,13 +48,12 @@ ifeq ($(wildcard $(DEVICE_PATH)/device.mk),)
 DEVICE_PATH := device/xiaomi/sm8450-common
 endif
 
-# Screen specifications
+# Screen specifications (all 4 devices are 20:9; portrait_hdpi scales width from 1080)
+OF_SCREEN_H := 2400
 ifeq ($(filter zeus unicorn,$(TARGET_DEVICE)),$(TARGET_DEVICE))
-    OF_SCREEN_H := 3200
-    OF_STATUS_H := 100
+    OF_STATUS_H := 102
 else
-    OF_SCREEN_H := 2400
-    OF_STATUS_H := 80
+    OF_STATUS_H := 108
 endif
 
 # Kernel
@@ -92,6 +91,7 @@ AB_OTA_PARTITIONS += \
     dtbo \
     odm \
     product \
+    recovery \
     system \
     system_ext \
     vbmeta \
@@ -175,9 +175,6 @@ TW_INCLUDE_LIBRESETPROP := true
 TW_INCLUDE_LPDUMP := true
 TW_INCLUDE_LPTOOLS := true
 
-# Network
-BUILD_BROKEN_USES_NETWORK := true
-
 # TWRP specific build flags
 TW_THEME := portrait_hdpi
 ifeq ($(TW_DEVICE_VERSION),)
@@ -192,11 +189,19 @@ TW_NO_EXFAT_FUSE := true
 TW_USE_TOOLBOX := true
 TW_INPUT_BLACKLIST := "hbtp_vm"
 TW_BRIGHTNESS_PATH := "/sys/class/backlight/panel0-backlight/brightness"
-TW_MAX_BRIGHTNESS := 2047
+ifeq ($(TARGET_DEVICE),zeus)
+    TW_MAX_BRIGHTNESS := 8191
+    TW_DEFAULT_BRIGHTNESS := 2048
+else ifeq ($(TARGET_DEVICE),unicorn)
+    TW_MAX_BRIGHTNESS := 2047
+    TW_DEFAULT_BRIGHTNESS := 512
+else
+    TW_MAX_BRIGHTNESS := 4095
+    TW_DEFAULT_BRIGHTNESS := 1024
+endif
 ifeq ($(TW_DEFAULT_LANGUAGE),)
 TW_DEFAULT_LANGUAGE := en_US
 endif
-TW_DEFAULT_BRIGHTNESS := 200
 TWRP_INCLUDE_LOGCAT := true
 TARGET_USES_LOGD := true
 TW_NO_SCREEN_BLANK := true
@@ -205,5 +210,4 @@ TW_HAS_EDL_MODE := false
 TW_CUSTOM_CPU_TEMP_PATH := "/sys/class/thermal/thermal_zone27/temp"
 TW_BACKUP_EXCLUSIONS := /data/fonts,/data/adb/ksu/modules.img
 TW_FRAMERATE := 60
-TW_AB_REC := true
 TW_NO_HAPTICS := true
