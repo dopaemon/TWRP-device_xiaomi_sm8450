@@ -59,8 +59,8 @@ on fs
 
 on property:ro.boot.usbcontroller=*
     setprop sys.usb.controller ${ro.boot.usbcontroller}
-    wait /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode
-    write /sys/bus/platform/devices/${ro.boot.usb.dwc3_msm:-a600000.ssusb}/mode peripheral
+    # Do not force dwc3_msm/mode=peripheral here: UCSI (ucsi_qti_glink) drives
+    # dual-role switching automatically so both PC ADB/MTP and USB OTG work.
     wait /sys/class/udc/${ro.boot.usbcontroller} 1
 
 # Note: init.rc already handles configfs triggers for adb, sideload, fastboot,
