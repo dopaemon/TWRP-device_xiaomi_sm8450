@@ -42,9 +42,20 @@ on property:ro.boot.usbcontroller=*
     # dual-role switching automatically so both PC ADB/MTP and USB OTG work.
     wait /sys/class/udc/${ro.boot.usbcontroller} 5
 
-on property:twrp.modules.loaded=true && property:sys.usb.config=adb && property:sys.usb.ffs.ready=1 && property:sys.usb.configfs=1
+on property:twrp.modules.loaded=true
     wait /sys/class/udc/${sys.usb.controller} 5
+
+on property:twrp.modules.loaded=true && property:sys.usb.config=adb && property:sys.usb.ffs.ready=1 && property:sys.usb.configfs=1
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+    setprop sys.usb.state ${sys.usb.config}
+
+on property:twrp.modules.loaded=true && property:sys.usb.config=sideload && property:sys.usb.ffs.ready=1 && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+    setprop sys.usb.state ${sys.usb.config}
+
+on property:twrp.modules.loaded=true && property:sys.usb.config=fastboot && property:sys.usb.ffs.ready=1 && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC ${sys.usb.controller}
+    setprop sys.usb.state ${sys.usb.config}
 
 # Note: init.rc already handles configfs triggers for adb, sideload, fastboot,
 # and basic none cleanup. Here we extend none cleanup (f2/f3 + VID reset) and
