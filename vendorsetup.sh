@@ -22,6 +22,10 @@ export OF_DONT_PATCH_ENCRYPTED_DEVICE=1
 export FOX_AB_DEVICE=1
 export FOX_VIRTUAL_AB_DEVICE=1
 export OF_AB_DEVICE_WITH_RECOVERY_PARTITION=1
+# Do not auto-reflash the running recovery ramdisk over the updated slot after
+# ROM/OTA flashes: recovery.img is ramdisk-only and bundles kernel-version-matched
+# 6.6 .ko modules, so overwriting the target slot breaks module vermagic on boot.
+export OF_NO_REFLASH_CURRENT_ORANGEFOX=1
 
 # Screen specifications
 export OF_STATUS_INDENT_LEFT=48

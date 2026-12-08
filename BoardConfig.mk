@@ -83,6 +83,10 @@ endif
 # Keep the kernel out of recovery.img: tested on mayfly on 2026-11-11, the
 # bootloader drops to fastboot when the v4 recovery image carries a kernel.
 BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE := true
+# Prevent auto-reflashing the current recovery ramdisk (and its old .ko modules)
+# over the newly updated slot after flashing a ROM/OTA.
+TW_NO_FLASH_CURRENT_TWRP := true
+OF_NO_REFLASH_CURRENT_ORANGEFOX := 1
 BOARD_BUILD_SYSTEM_ROOT_IMAGE := false
 AB_OTA_UPDATER := true
 
