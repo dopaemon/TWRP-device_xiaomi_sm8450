@@ -1,3 +1,6 @@
+msm_gpi
+spi-msm-geni
+i2c-msm-geni
 adsp_loader_dlkm
 adsp_sleepmon
 altmode-glink
@@ -65,7 +68,6 @@ heap_mem_ext_v01
 hung_task_enh
 hvc_gunyah
 hwmon
-i2c-msm-geni
 i3c-master-msm-geni
 ir-spi
 icc-bcm-voter
@@ -96,7 +98,6 @@ msm_dma_iommu_mapping
 msm_drm
 msm_ext_display
 msm_geni_serial
-msm_gpi
 msm_lmh_dcvs
 msm_memshare
 msm_performance
@@ -230,7 +231,6 @@ smp2p_sleepstate
 snd_event_dlkm
 socinfo
 spf_core_dlkm
-spi-msm-geni
 spmi-pmic-arb-debug
 spmi-pmic-arb
 sps_drv
